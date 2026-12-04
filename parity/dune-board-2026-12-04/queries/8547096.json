@@ -1,0 +1,15 @@
+{
+ "query_id": 8547096,
+ "name": "Vault depositors",
+ "description": "",
+ "query_sql": "-- Vault depositor base. limit raised to 500 and `total` surfaced so truncation is visible.\n-- Reported as depositor addresses, not as a diversified LP base: see lps_over_1k.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/depositors?limit=500')) AS j\n),\nd AS (\n  SELECT CAST(json_extract_scalar(t, '$.equity') AS DOUBLE) AS equity\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n)\nSELECT\n  COUNT(*) AS depositors,\n  CAST(json_extract_scalar((SELECT j FROM raw), '$.total') AS BIGINT) AS depositors_reported_total,\n  COUNT(*) FILTER (WHERE equity >= 1000)   AS lps_over_1k,\n  COUNT(*) FILTER (WHERE equity >= 10000)  AS lps_over_10k,\n  SUM(equity) AS total_equity_usd,\n  SUM(equity) FILTER (WHERE equity < 1000) AS dust_equity_usd\nFROM d",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

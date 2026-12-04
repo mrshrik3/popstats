@@ -1,0 +1,68 @@
+{
+ "id": 12556867,
+ "query_id": 8547113,
+ "name": "Market specs",
+ "description": "",
+ "type": "table",
+ "options": {
+  "columns": [
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "market",
+    "title": "Market",
+    "type": "normal"
+   },
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "status",
+    "title": "Status",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "tick_size",
+    "numberFormat": "0,0.[00000000]",
+    "title": "Tick",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "lot_size",
+    "numberFormat": "0,0.[00000000]",
+    "title": "Lot",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "min_notional",
+    "numberFormat": "$0,0",
+    "title": "Min notional",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "max_notional",
+    "numberFormat": "$0,0a",
+    "title": "Max notional",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "funding_hrs",
+    "numberFormat": "0",
+    "title": "Funding (hrs)",
+    "type": "normal"
+   }
+  ],
+  "itemsPerPage": 12
+ },
+ "created_at": "2026-08-29T02:47:14Z",
+ "updated_at": "2026-08-29T02:47:14Z"
+}

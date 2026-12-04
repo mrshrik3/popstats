@@ -1,0 +1,62 @@
+{
+ "id": 12556801,
+ "query_id": 8547083,
+ "name": "Daily volume by asset",
+ "description": "Daily traded volume split by asset, every listed market, since launch.",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "btc": "y",
+   "day": "x",
+   "eth": "y",
+   "other": "y",
+   "sol": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": "stack"
+  },
+  "seriesOptions": {
+   "btc": {
+    "name": "BTC",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "eth": {
+    "name": "ETH",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "other": {
+    "name": "Other markets",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "sol": {
+    "name": "SOL",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:36:23Z",
+ "updated_at": "2026-10-10T05:33:35Z"
+}

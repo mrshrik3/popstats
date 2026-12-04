@@ -1,0 +1,15 @@
+{
+ "query_id": 8547109,
+ "name": "Protocol volume",
+ "description": "",
+ "query_sql": "-- Protocol traded volume, rolling 7d and 30d, fanned out across every TRADING market.\n--\n-- v2 (2026-11-21): the all-time figure moved to Protocol history (volume_alltime_usd), which\n-- already fetches the same daily candles. This query no longer re-fetches them: one daily\n-- fan-out on the board instead of two, so the scheduled refresh stays under PopDEX's rate limit\n-- (1,200 weight per IP per 60 s; the 21 Nov 08:51 UTC refresh failed on a 429).\n-- Also: /tickers read in two pages (one call caps at 100 rows; PopDEX lists 99 markets), and\n-- PreTrading markets skipped (no candles, no volume).\n--\n-- HOURLY candles, true rolling 7x24h and 30x24h (+-1 hour). limit=744 = 31 days of hours.\n-- Candle turnover is exact: BTC 1-minute candle turnover equals the sum of price x size over\n-- /public/market/fills to the cent.\nWITH tick AS (\n  SELECT json_parse(http_get(\n    'https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100&cursor=' || CAST(cur AS VARCHAR)\n  )) AS j\n  FROM UNNEST(ARRAY[0, 100]) AS p(cur)\n),\nreported AS (\n  SELECT MAX(CAST(json_extract_scalar(j,'$.total') AS BIGINT)) AS markets_reported FROM tick\n),\nlisted AS (\n  SELECT json_extract_scalar(t,'$.symbol') AS symbol,\n         json_extract_scalar(t,'$.status') AS status\n  FROM tick CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(t)\n),\n-- No DISTINCT here: it makes Dune spread the http_get calls across workers and the run fails\n-- with \"Your query issued too many HTTP requests\" (tested 2026-11-21). Pages never overlap.\nsyms AS (\n  SELECT symbol FROM listed WHERE status <> 'PreTrading'\n),\nhourly AS (\n  SELECT symbol,\n         from_unixtime(CAST(json_extract_scalar(c,'$[0]') AS BIGINT)/1000) AS hour_open,\n         CAST(json_extract_scalar(c,'$[6]') AS DOUBLE) AS turnover\n  FROM (\n    SELECT symbol, json_parse(http_get(\n      'https://api.popdex.xyz/api/v1/public/market/candles?category=Futures&interval=1H&type=Market&limit=744&symbol=' || symbol\n    )) AS j\n    FROM syms\n  ) p\n  CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(c)\n)\nSELECT\n  SUM(CASE WHEN h.hour_open + INTERVAL '1' HOUR > now() - INTERVAL '7' DAY  THEN h.turnover END) AS volume_7d_usd,\n  SUM(CASE WHEN h.hour_open + INTERVAL '1' HOUR > now() - INTERVAL '30' DAY THEN h.turnover END) AS volume_30d_usd,\n  COUNT(DISTINCT h.symbol) AS markets_covered,\n  MAX(r.markets_reported) AS markets_reported,\n  MAX(r.markets_reported) - (SELECT COUNT(DISTINCT symbol) FROM listed) AS markets_missing\nFROM hourly h CROSS JOIN reported r",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 3,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

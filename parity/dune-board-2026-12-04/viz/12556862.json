@@ -1,0 +1,41 @@
+{
+ "id": 12556862,
+ "query_id": 8547081,
+ "name": "ETH daily volume",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "volume_usd": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "volume_usd": {
+    "name": "ETH volume",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:46:38Z",
+ "updated_at": "2026-08-29T02:46:38Z"
+}

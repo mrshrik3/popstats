@@ -1,0 +1,19 @@
+{
+ "id": 12556837,
+ "query_id": 8547087,
+ "name": "Vault NAV",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "nav",
+  "counterLabel": "per share",
+  "rowNumber": 1,
+  "stringDecimal": 4,
+  "stringPrefix": "",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:42:17Z",
+ "updated_at": "2026-08-29T02:42:17Z"
+}

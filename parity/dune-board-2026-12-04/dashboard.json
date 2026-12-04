@@ -1,0 +1,733 @@
+{
+ "dashboard_id": 219072,
+ "name": "PopDEX",
+ "slug": "popdex-overview",
+ "is_private": false,
+ "tags": [],
+ "dashboard_url": "https://dune.com/ilhanedu/popdex-overview",
+ "visualization_widgets": [
+  {
+   "widget_id": 2611592,
+   "visualization_id": 12556817,
+   "position": {
+    "row": 55,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611593,
+   "visualization_id": 12556818,
+   "position": {
+    "row": 55,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611594,
+   "visualization_id": 12556819,
+   "position": {
+    "row": 64,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611595,
+   "visualization_id": 12556821,
+   "position": {
+    "row": 64,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611596,
+   "visualization_id": 12556822,
+   "position": {
+    "row": 73,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 8
+   }
+  },
+  {
+   "widget_id": 2611597,
+   "visualization_id": 12556823,
+   "position": {
+    "row": 83,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611598,
+   "visualization_id": 12556824,
+   "position": {
+    "row": 83,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611599,
+   "visualization_id": 12556825,
+   "position": {
+    "row": 92,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611600,
+   "visualization_id": 12556830,
+   "position": {
+    "row": 92,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611601,
+   "visualization_id": 12556831,
+   "position": {
+    "row": 101,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 8
+   }
+  },
+  {
+   "widget_id": 2611602,
+   "visualization_id": 12556833,
+   "position": {
+    "row": 109,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 8
+   }
+  },
+  {
+   "widget_id": 2611603,
+   "visualization_id": 12556834,
+   "position": {
+    "row": 156,
+    "col": 0,
+    "size_x": 2,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611604,
+   "visualization_id": 12556835,
+   "position": {
+    "row": 156,
+    "col": 2,
+    "size_x": 1,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611605,
+   "visualization_id": 12556837,
+   "position": {
+    "row": 156,
+    "col": 3,
+    "size_x": 1,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611606,
+   "visualization_id": 12556838,
+   "position": {
+    "row": 156,
+    "col": 4,
+    "size_x": 1,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611607,
+   "visualization_id": 12556839,
+   "position": {
+    "row": 156,
+    "col": 5,
+    "size_x": 1,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611608,
+   "visualization_id": 12556841,
+   "position": {
+    "row": 161,
+    "col": 0,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611609,
+   "visualization_id": 12556842,
+   "position": {
+    "row": 161,
+    "col": 1,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611610,
+   "visualization_id": 12556844,
+   "position": {
+    "row": 161,
+    "col": 2,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611611,
+   "visualization_id": 12556845,
+   "position": {
+    "row": 161,
+    "col": 3,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611612,
+   "visualization_id": 12556847,
+   "position": {
+    "row": 161,
+    "col": 4,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611613,
+   "visualization_id": 12556850,
+   "position": {
+    "row": 161,
+    "col": 5,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611614,
+   "visualization_id": 12556851,
+   "position": {
+    "row": 165,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611615,
+   "visualization_id": 12556852,
+   "position": {
+    "row": 165,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611616,
+   "visualization_id": 12556853,
+   "position": {
+    "row": 174,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611617,
+   "visualization_id": 12556855,
+   "position": {
+    "row": 174,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611618,
+   "visualization_id": 12556856,
+   "position": {
+    "row": 183,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611619,
+   "visualization_id": 12556857,
+   "position": {
+    "row": 192,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611620,
+   "visualization_id": 12556859,
+   "position": {
+    "row": 203,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 10
+   }
+  },
+  {
+   "widget_id": 2611621,
+   "visualization_id": 12556862,
+   "position": {
+    "row": 213,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611622,
+   "visualization_id": 12556863,
+   "position": {
+    "row": 213,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611623,
+   "visualization_id": 12556864,
+   "position": {
+    "row": 222,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611624,
+   "visualization_id": 12556865,
+   "position": {
+    "row": 222,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611625,
+   "visualization_id": 12556866,
+   "position": {
+    "row": 231,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 8
+   }
+  },
+  {
+   "widget_id": 2611626,
+   "visualization_id": 12556867,
+   "position": {
+    "row": 241,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611627,
+   "visualization_id": 12963231,
+   "position": {
+    "row": 40,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611628,
+   "visualization_id": 12963232,
+   "position": {
+    "row": 119,
+    "col": 0,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611629,
+   "visualization_id": 12963234,
+   "position": {
+    "row": 119,
+    "col": 2,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611630,
+   "visualization_id": 12963235,
+   "position": {
+    "row": 119,
+    "col": 4,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611631,
+   "visualization_id": 12963236,
+   "position": {
+    "row": 127,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611632,
+   "visualization_id": 12963237,
+   "position": {
+    "row": 136,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611633,
+   "visualization_id": 12963238,
+   "position": {
+    "row": 136,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611634,
+   "visualization_id": 12966915,
+   "position": {
+    "row": 123,
+    "col": 0,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611635,
+   "visualization_id": 12966916,
+   "position": {
+    "row": 123,
+    "col": 1,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611636,
+   "visualization_id": 12966917,
+   "position": {
+    "row": 123,
+    "col": 2,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611637,
+   "visualization_id": 12966918,
+   "position": {
+    "row": 123,
+    "col": 3,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611638,
+   "visualization_id": 12966919,
+   "position": {
+    "row": 123,
+    "col": 4,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611639,
+   "visualization_id": 12966920,
+   "position": {
+    "row": 123,
+    "col": 5,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611640,
+   "visualization_id": 13220970,
+   "position": {
+    "row": 7,
+    "col": 0,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611641,
+   "visualization_id": 12967153,
+   "position": {
+    "row": 7,
+    "col": 2,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611642,
+   "visualization_id": 12556800,
+   "position": {
+    "row": 7,
+    "col": 4,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611643,
+   "visualization_id": 12556801,
+   "position": {
+    "row": 11,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 11
+   }
+  },
+  {
+   "widget_id": 2611644,
+   "visualization_id": 12556803,
+   "position": {
+    "row": 22,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611645,
+   "visualization_id": 12556809,
+   "position": {
+    "row": 22,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611646,
+   "visualization_id": 12556810,
+   "position": {
+    "row": 31,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611647,
+   "visualization_id": 12556811,
+   "position": {
+    "row": 31,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611648,
+   "visualization_id": 12556812,
+   "position": {
+    "row": 49,
+    "col": 0,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611649,
+   "visualization_id": 12556813,
+   "position": {
+    "row": 49,
+    "col": 1,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611650,
+   "visualization_id": 12556814,
+   "position": {
+    "row": 49,
+    "col": 2,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611651,
+   "visualization_id": 12556815,
+   "position": {
+    "row": 49,
+    "col": 3,
+    "size_x": 1,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611652,
+   "visualization_id": 12556816,
+   "position": {
+    "row": 49,
+    "col": 4,
+    "size_x": 2,
+    "size_y": 4
+   }
+  },
+  {
+   "widget_id": 2611653,
+   "visualization_id": 13175704,
+   "position": {
+    "row": 145,
+    "col": 0,
+    "size_x": 3,
+    "size_y": 9
+   }
+  },
+  {
+   "widget_id": 2611654,
+   "visualization_id": 13175705,
+   "position": {
+    "row": 145,
+    "col": 3,
+    "size_x": 3,
+    "size_y": 9
+   }
+  }
+ ],
+ "text_widgets": [
+  {
+   "widget_id": 2611583,
+   "text": "![PopDEX](https://popdex.xyz/docs/img/logo.svg)",
+   "position": {
+    "row": 0,
+    "col": 0,
+    "size_x": 1,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611584,
+   "text": "# PopDEX \u2014 Trade. Pop. Repeat.\n\nTrader-first perpetual DEX built for capital efficiency, execution quality and 100% protocol value return to real contributors.\n\n\u26a1 **Trading-native chain** \u2014 Morph Tachyon: 100-200ms blocks, up to 200,000 TPS.\n\n\ud83d\udcd6 **Fully on-chain CLOB** \u2014 transparent price discovery, visible depth, real limit orders.\n\n\ud83d\udcb0 **Capital efficiency** \u2014 unified margin and an account structure built for active traders.\n\n\ud83c\udf0a **Deep liquidity** \u2014 strategic LP partners and incentive-driven market making.\n\n\ud83d\udee1\ufe0f **Institutional-grade risk** \u2014 margin controls, liquidation logic, OI limits, transparent funding.\n\n\ud83e\udd1d **100% value return** \u2014 to traders, LPs, brokers, KOLs and the communities that grow the venue.",
+   "position": {
+    "row": 0,
+    "col": 1,
+    "size_x": 5,
+    "size_y": 5
+   }
+  },
+  {
+   "widget_id": 2611585,
+   "text": "# Growth\nFrom one market on 3 July to every market listed today. One bar per PopDEX daily candle (16:00 to 16:00 UTC), every listed market, since each market's first candle. The newest bar is the day still in progress.",
+   "position": {
+    "row": 5,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611586,
+   "text": "# Markets\nVolume, open interest, 24h movers and spreads across the listed futures.",
+   "position": {
+    "row": 53,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611587,
+   "text": "# Market quality\nBook depth, headroom to the OI caps, funding and the published fee schedule. Aster's board shows none of this.",
+   "position": {
+    "row": 81,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611588,
+   "text": "# Liquidity vault \u2014 is it safe?\nThe protocol's own market-making capital. The buffer and structure chart answer the safety question first; the ratios underneath explain it.",
+   "position": {
+    "row": 154,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611589,
+   "text": "# BTC and majors\nBTC is the largest single market. BTC share above has the live figure.",
+   "position": {
+    "row": 201,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611590,
+   "text": "# Reference\nContract specs. Fee rates above are the published **schedule**, not collected revenue.",
+   "position": {
+    "row": 239,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  },
+  {
+   "widget_id": 2611591,
+   "text": "# Fees and liquidations\nWhat traders paid in fees, what PopDEX paid back as maker, referral and builder rebates and trader rewards, what is left as net revenue, and positions liquidated. Daily since launch on 3 July.",
+   "position": {
+    "row": 117,
+    "col": 0,
+    "size_x": 6,
+    "size_y": 2
+   }
+  }
+ ],
+ "param_widgets": []
+}

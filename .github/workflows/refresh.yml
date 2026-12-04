@@ -1,0 +1,58 @@
+# Rebuilds data/data.json from PopDEX's public API and public chain RPC, then publishes the site to Cloudflare Pages.
+# Runs daily at 08:00 UTC and when someone presses Refresh on the site (functions/api/refresh.js, 10-minute cooldown).
+name: refresh
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+concurrency:              # never two runs at once: they would share PopDEX's per-IP rate limit
+  group: refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Closed history (candles, fee days, LP windows, scanned blocks) lives in data/state.json, so a run costs
+      # ~600 weight instead of ~2,500. The previous data.json lets a failed dataset keep its last good rows.
+      - name: Restore cached state
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Fetch data
+        run: node engine/fetch.mjs
+
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: state-${{ github.run_id }}
+
+      - name: Build site
+        run: |
+          mkdir -p dist/data
+          cp index.html app.js _headers dist/
+          cp -r assets dist/
+          cp data/data.json dist/data/
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name popstats --branch main --commit-dirty=true

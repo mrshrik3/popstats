@@ -1,0 +1,41 @@
+{
+ "id": 12556824,
+ "query_id": 8547104,
+ "name": "OI vs per-account cap",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "market": "x",
+   "pct_of_account_cap": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0,0.00",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "pct_of_account_cap": {
+    "name": "% of account cap",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:40:24Z",
+ "updated_at": "2026-08-29T02:40:24Z"
+}

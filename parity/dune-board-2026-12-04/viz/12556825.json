@@ -1,0 +1,41 @@
+{
+ "id": 12556825,
+ "query_id": 8547092,
+ "name": "Funding by market (bps/hr)",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "funding_bps": "y",
+   "symbol": "x"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0.00",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "funding_bps": {
+    "name": "Funding (bps/hr)",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": false,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:40:31Z",
+ "updated_at": "2026-08-29T02:40:31Z"
+}

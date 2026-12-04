@@ -1,0 +1,15 @@
+{
+ "query_id": 8547103,
+ "name": "Vault positions",
+ "description": "Protocol MM open positions from the liquidity vault",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/positions?limit=100')) AS j\n)\nSELECT\n  json_extract_scalar(t, '$.symbol') AS symbol,\n  json_extract_scalar(t, '$.positionSide') AS side,\n  CAST(json_extract_scalar(t, '$.holdQty') AS DOUBLE) AS qty,\n  CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE) AS mark,\n  CAST(json_extract_scalar(t, '$.holdQty') AS DOUBLE)\n    * CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE) AS notional,\n  CAST(json_extract_scalar(t, '$.unPnl') AS DOUBLE) AS unpnl,\n  CAST(json_extract_scalar(t, '$.initialMargin') AS DOUBLE) AS im,\n  CAST(json_extract_scalar(t, '$.fundingFee') AS DOUBLE) AS funding\nFROM raw\nCROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\nORDER BY abs(\n  CAST(json_extract_scalar(t, '$.holdQty') AS DOUBLE)\n  * CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE)\n) DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

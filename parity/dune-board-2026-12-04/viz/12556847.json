@@ -1,0 +1,19 @@
+{
+ "id": 12556847,
+ "query_id": 8547099,
+ "name": "Top LP share",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "top1_share_pct",
+  "counterLabel": "of vault equity",
+  "rowNumber": 1,
+  "stringDecimal": 2,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:43:28Z",
+ "updated_at": "2026-08-29T02:43:28Z"
+}

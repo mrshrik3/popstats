@@ -1,0 +1,15 @@
+{
+ "query_id": 8547091,
+ "name": "BTC funding",
+ "description": "BTCUSDT funding rate history from PopDEX public API (hourly prints)",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/market/history/funding-rate?category=Futures&symbol=BTCUSDT&limit=720')\n  ) AS j\n),\nrows AS (\n  SELECT r\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(r)\n)\nSELECT\n  from_unixtime(CAST(json_extract_scalar(r, '$.fundingRateTimestamp') AS BIGINT) / 1000) AS hour,\n  CAST(json_extract_scalar(r, '$.fundingRate') AS DOUBLE) * 10000 AS funding_bps\nFROM rows\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

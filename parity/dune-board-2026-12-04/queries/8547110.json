@@ -1,0 +1,15 @@
+{
+ "query_id": 8547110,
+ "name": "Vault NAV",
+ "description": "",
+ "query_sql": "-- Vault NAV per share over time. The API ships no NAV series, but NAV is exactly\n-- equity / shares, both of which /history/portfolio does ship. Deposits and withdrawals\n-- move equity and shares together, so NAV isolates actual vault performance.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/history/portfolio?limit=200')) AS j\n),\nper AS (\n  SELECT p FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(p)\n  WHERE json_extract_scalar(p,'$.period') = 'Month'\n),\nav AS (\n  SELECT ord, CAST(json_extract_scalar(a,'$[0]') AS BIGINT) AS ts,\n         CAST(json_extract_scalar(a,'$[1]') AS DOUBLE) AS equity\n  FROM per CROSS JOIN UNNEST(CAST(json_extract(p,'$.accountValueHistory') AS ARRAY(JSON))) WITH ORDINALITY AS u(a,ord)\n),\nsh AS (\n  SELECT ord, CAST(json_extract_scalar(s,'$[1]') AS DOUBLE) AS shares\n  FROM per CROSS JOIN UNNEST(CAST(json_extract(p,'$.sharesHistory') AS ARRAY(JSON))) WITH ORDINALITY AS u(s,ord)\n)\nSELECT from_unixtime(av.ts/1000) AS day,\n       av.equity / NULLIF(sh.shares,0) AS nav_per_share,\n       -- Dune axis ticks ignore numberFormat, so 1.003..1.029 all printed as \"1\".\n       -- Charting the % above 1.00 gives readable ticks (0.5, 1.0, ...).\n       (av.equity / NULLIF(sh.shares,0) - 1) * 100 AS nav_above_par_pct\nFROM av JOIN sh ON av.ord = sh.ord\nWHERE sh.shares > 0\nORDER BY day",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 2,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

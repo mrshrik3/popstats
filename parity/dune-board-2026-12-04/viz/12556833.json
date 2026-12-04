@@ -1,0 +1,48 @@
+{
+ "id": 12556833,
+ "query_id": 8547106,
+ "name": "Fee schedule by VIP tier",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "maker_bps": "y",
+   "taker_bps": "y",
+   "vip": "x"
+  },
+  "globalSeriesType": "line",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "0,0.0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "maker_bps": {
+    "name": "Maker (bps)",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "taker_bps": {
+    "name": "Taker (bps)",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 1
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:41:55Z",
+ "updated_at": "2026-08-29T02:41:55Z"
+}

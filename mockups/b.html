@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PopDEX Analytics: mockup B (Report)</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{--bg:#fbfaff;--card:#fff;--card2:#f4f3fc;--ink:#14121f;--muted:#5d5a72;--line:#e2e0f0;--grid:#eeedf6;--pop:#645aff;
+  --btc:#f2a600;--eth:#645aff;--sol:#00b894;--other:#b9b7c9;--up:#0f9e62;--dn:#d9462b}
+[data-theme=dark]{--bg:#07070a;--card:#0f0f15;--card2:#17171f;--ink:#f6f5ff;--muted:#9c9ab0;--line:#24242e;--grid:#1b1b23;--pop:#8b84ff;
+  --btc:#d28e05;--eth:#8b84ff;--sol:#00a888;--other:#4a4858;--up:#2ee59d;--dn:#ff7a59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 PopdexSans,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;transition:background .16s ease-out,transform .14s ease-out}
+button:hover{background:var(--card2)}button:active{transform:scale(.975)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+.top{display:flex;align-items:center;gap:14px;height:72px;border-bottom:1px solid var(--line)}
+.logo svg{height:28px;width:auto;display:block;color:var(--ink)}
+.sp{flex:1}.fresh{font-size:14px;color:var(--muted)}.fresh b{color:var(--ink);font-weight:500}
+.primary{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}.primary:hover{background:var(--ink);opacity:.9}
+.toc{display:flex;gap:28px;border-bottom:1px solid var(--line);font-weight:500}
+.toc a{padding:14px 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.toc a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.toc span{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
+.sec{padding:44px 0 8px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:0}
+.lede{color:var(--muted);font-size:17px;margin:6px 0 0}
+.band{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:28px;overflow:hidden}
+.band>div{padding:22px 24px}.band>div+div{border-left:1px solid var(--line)}
+.band .l{font-size:14px;color:var(--muted);font-weight:500}
+.band .v{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.band .q{font-size:14px;color:var(--muted);margin-top:2px}.band .q b{color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;min-width:0}
+.card h3{margin:0;font-size:19px;font-weight:700}
+.card .d{color:var(--muted);font-size:14px;margin-top:2px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:16px}
+.tabs{display:inline-flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{border:0;background:none;border-radius:9px;padding:5px 12px;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+.chart{height:340px;margin-top:12px}
+.tv{height:340px;margin-top:12px;overflow:auto;display:none}
+.card.t .chart{display:none}.card.t .tv{display:block}
+.ft{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.ft code{font:12.5px ui-monospace,Menlo,monospace;color:var(--ink)}
+.ft a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:500;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+.n{text-align:right}.sym{font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}
+tbody tr:hover td{background:var(--card2)}
+.car{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;margin-left:6px;vertical-align:2px}
+.car.d{border-top:5px solid currentColor}.car.u{border-bottom:5px solid currentColor}
+.search{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 14px;font:inherit;width:240px;outline:none}
+.search:focus{border-color:var(--pop)}
+.full{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"></div><div class="sp"></div>
+    <div class="fresh">Updated <b id="asof"></b></div>
+    <button class="primary" id="refresh">Refresh data</button>
+    <button id="theme">Dark</button>
+  </header>
+  <nav class="toc">
+    <a class="on" href="#">Growth</a><a href="#">Markets</a><a href="#">Market quality</a>
+    <a href="#">Fees and liquidations</a><a href="#">Liquidity vault</a><a href="#">BTC and majors</a><a href="#">Reference</a>
+  </nav>
+
+  <section class="sec">
+    <h1>Growth</h1>
+    <p class="lede">Traded volume across every PopDEX market since launch on 3 Jul 2026, from PopDEX's public candles.</p>
+    <div class="band">
+      <div><div class="l">Volume since 3 Jul</div><div class="v" id="b1"></div><div class="q">24h <b id="b1q"></b></div></div>
+      <div><div class="l">Exchange TVL</div><div class="v" id="b2"></div><div class="q">USDT held by the two bridges</div></div>
+      <div><div class="l">Open interest</div><div class="v" id="b3"></div><div class="q"><b id="b3q"></b> markets live</div></div>
+      <div><div class="l">Depositor accounts</div><div class="v" id="b4"></div><div class="q"><b id="b4q"></b> new in 7 days</div></div>
+    </div>
+
+    <div class="grid">
+      <article class="card" id="k1">
+        <h3>Daily volume by asset</h3><div class="d">Daily candles, 16:00 to 16:00 UTC</div>
+        <div class="bar"><div class="tabs" data-t="k1"><button class="on">Chart</button><button>Table</button></div><span class="sp"></span>
+          <div class="tabs" id="range"><button data-d="30">30D</button><button data-d="90" class="on">90D</button><button data-d="0">All</button></div></div>
+        <div class="chart" id="vol"></div><div class="tv" id="vt"></div>
+        <div class="ft"><span>Source <code>/public/market/candles</code></span><span id="as1"></span><span class="sp"></span><a id="csv1">CSV</a></div>
+      </article>
+      <article class="card" id="k2">
+        <h3>Cumulative volume</h3><div class="d">Running total since 3 Jul</div>
+        <div class="bar"><div class="tabs" data-t="k2"><button class="on">Chart</button><button>Table</button></div></div>
+        <div class="chart" id="cum"></div><div class="tv" id="ct"></div>
+        <div class="ft"><span>Source <code>/public/market/candles</code></span><span id="as2"></span><span class="sp"></span><a id="csv2">CSV</a></div>
+      </article>
+    </div>
+
+    <article class="card full">
+      <div class="bar" style="margin-top:0"><div><h3>Markets</h3><div class="d" id="mcount"></div></div><span class="sp"></span>
+        <input class="search" id="q" placeholder="Search market"><button>Compare</button><button id="csv3">Download CSV</button></div>
+      <table id="mt" style="margin-top:14px"></table>
+      <div class="ft"><span>Source <code>/public/market/tickers</code></span><span id="as3"></span></div>
+    </article>
+  </section>
+</div>
+<script src="../assets/echarts.min.js"></script>
+<script type="module">
+import { data, D, K, usd, num, utc, day, volumeChart, lineChart, marketsTable, csv } from './common.js';
+const $ = id => document.getElementById(id);
+$('logo').innerHTML = await (await fetch('../assets/logo.svg')).text();
+$('asof').textContent = utc(data.generatedAt);
+$('b1').textContent = usd(K.alltime); $('b1q').textContent = usd(K.v24);
+$('b2').textContent = usd(K.tvl); $('b3').textContent = usd(K.oi); $('b3q').textContent = num(K.markets);
+$('b4').textContent = num(K.accounts); $('b4q').textContent = num(K.accounts7d);
+const asOf = n => 'As of ' + utc(D[n].asOf);
+$('as1').textContent = $('as2').textContent = asOf('Protocol history'); $('as3').textContent = asOf('Markets');
+const ph = D['Protocol history'].rows;
+let days = 90;
+const table = (el, rows, cols) => el.innerHTML = `<table><thead><tr>${cols.map(([, l], i) => `<th class="${i ? 'n' : ''}">${l}</th>`).join('')}</tr></thead><tbody>${rows.slice().reverse().map(r => `<tr>${cols.map(([k, , f], i) => `<td class="${i ? 'n' : ''}">${f(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const draw = () => {
+  volumeChart($('vol'), days);
+  lineChart($('cum'), ph, 'cumulative_volume', 'Cumulative volume');
+  const f = v => usd(v);
+  table($('vt'), days ? ph.slice(-days) : ph, [['day', 'Day', day], ['btc', 'BTC', f], ['eth', 'ETH', f], ['sol', 'SOL', f], ['other', 'Other', f]]);
+  table($('ct'), ph, [['day', 'Day', day], ['cumulative_volume', 'Cumulative volume', f]]);
+};
+draw();
+document.querySelectorAll('[data-t]').forEach(t => t.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  t.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $(t.dataset.t).classList.toggle('t', b.textContent === 'Table'); });
+$('range').onclick = e => { const b = e.target.closest('button'); if (!b) return; days = +b.dataset.d; $('range').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+$('csv1').onclick = $('csv2').onclick = () => csv('popdex-daily-volume', ph);
+$('csv3').onclick = () => csv('popdex-markets', D['Markets'].rows);
+$('mcount').textContent = `${D['Markets'].rows.length} markets, sorted by 24h volume`;
+const mt = () => marketsTable($('mt'), { limit: 10, search: $('q').value }); mt(); $('q').oninput = mt;
+$('theme').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; $('theme').textContent = r.dataset.theme === 'dark' ? 'Light' : 'Dark'; draw(); };
+addEventListener('resize', () => document.querySelectorAll('.chart').forEach(el => echarts.getInstanceByDom(el)?.resize()));
+</script>
+</body>
+</html>

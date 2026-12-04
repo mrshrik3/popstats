@@ -1,0 +1,41 @@
+{
+ "id": 12556830,
+ "query_id": 8547091,
+ "name": "BTC funding rate (bps/hr)",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "funding_bps": "y",
+   "hour": "x"
+  },
+  "globalSeriesType": "line",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0.00",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "funding_bps": {
+    "name": "BTC funding (bps/hr)",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:41:41Z",
+ "updated_at": "2026-08-29T02:41:41Z"
+}

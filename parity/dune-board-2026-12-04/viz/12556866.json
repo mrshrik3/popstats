@@ -1,0 +1,59 @@
+{
+ "id": 12556866,
+ "query_id": 8547082,
+ "name": "BTC fills",
+ "description": "",
+ "type": "table",
+ "options": {
+  "columns": [
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "filled_at",
+    "title": "Time",
+    "type": "normal"
+   },
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "side",
+    "title": "Side",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "price",
+    "numberFormat": "0,0.00",
+    "title": "Price",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "size_btc",
+    "numberFormat": "0,0.0000",
+    "title": "Size (BTC)",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "notional_usd",
+    "numberFormat": "$0,0",
+    "title": "Notional",
+    "type": "normal"
+   },
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "exec_id",
+    "title": "Exec ID",
+    "type": "normal"
+   }
+  ],
+  "itemsPerPage": 10
+ },
+ "created_at": "2026-08-29T02:47:07Z",
+ "updated_at": "2026-08-29T02:47:07Z"
+}

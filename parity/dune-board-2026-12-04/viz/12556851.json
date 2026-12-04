@@ -1,0 +1,55 @@
+{
+ "id": 12556851,
+ "query_id": 8547108,
+ "name": "Vault margin structure",
+ "description": "Vault equity split into maintenance margin, margin committed to positions and resting orders, and free capital.",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "available_margin": "y",
+   "committed_above_floor": "y",
+   "layer": "x",
+   "maintenance_margin": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": "stack"
+  },
+  "seriesOptions": {
+   "available_margin": {
+    "name": "Free capital",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "committed_above_floor": {
+    "name": "Committed (positions + resting orders)",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "maintenance_margin": {
+    "name": "Maintenance margin",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:44:46Z",
+ "updated_at": "2026-10-10T05:33:39Z"
+}

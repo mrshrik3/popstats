@@ -1,0 +1,19 @@
+{
+ "id": 12556800,
+ "query_id": 8547077,
+ "name": "Open interest",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "oi_usd",
+  "counterLabel": "",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:36:16Z",
+ "updated_at": "2026-08-29T02:36:16Z"
+}

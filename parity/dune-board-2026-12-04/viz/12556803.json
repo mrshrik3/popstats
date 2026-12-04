@@ -1,0 +1,41 @@
+{
+ "id": 12556803,
+ "query_id": 8547083,
+ "name": "Cumulative volume since launch",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "cumulative_volume": "y",
+   "day": "x"
+  },
+  "globalSeriesType": "area",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "cumulative_volume": {
+    "name": "Cumulative volume",
+    "type": "area",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:36:30Z",
+ "updated_at": "2026-08-29T02:36:30Z"
+}

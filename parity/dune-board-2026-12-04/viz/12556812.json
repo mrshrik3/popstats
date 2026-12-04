@@ -1,0 +1,19 @@
+{
+ "id": 12556812,
+ "query_id": 8547077,
+ "name": "24h volume",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "volume_24h_usd",
+  "counterLabel": "",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:38:02Z",
+ "updated_at": "2026-08-29T02:38:02Z"
+}

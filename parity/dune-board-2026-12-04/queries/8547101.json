@@ -1,0 +1,15 @@
+{
+ "query_id": 8547101,
+ "name": "Vault AUM",
+ "description": "Protocol vault AUM history (all-time points from public vault portfolio history)",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/history/portfolio?limit=20')) AS j\n),\nperiods AS (\n  SELECT p\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(p)\n  WHERE json_extract_scalar(p, '$.period') = 'Alltime'\n),\npts AS (\n  SELECT x\n  FROM periods CROSS JOIN UNNEST(CAST(json_extract(p, '$.accountValueHistory') AS ARRAY(JSON))) AS u(x)\n)\nSELECT\n  from_unixtime(CAST(json_extract_scalar(x, '$[0]') AS BIGINT) / 1000) AS day,\n  CAST(json_extract_scalar(x, '$[1]') AS DOUBLE) AS vault_aum\nFROM pts\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

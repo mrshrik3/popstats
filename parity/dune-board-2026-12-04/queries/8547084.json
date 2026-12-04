@@ -1,0 +1,15 @@
+{
+ "query_id": 8547084,
+ "name": "Order book",
+ "description": "Bid-ask spread and top-of-book size for every PopDEX futures market",
+ "query_sql": "-- Spreads and book. spread_bps is now genuinely basis points (x 10000).\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100')) AS j\n),\ntickers AS (\n  SELECT t FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n)\nSELECT\n  json_extract_scalar(t, '$.symbol') AS symbol,\n  CAST(json_extract_scalar(t, '$.bid1Price') AS DOUBLE) AS bid,\n  CAST(json_extract_scalar(t, '$.ask1Price') AS DOUBLE) AS ask,\n  CAST(json_extract_scalar(t, '$.ask1Price') AS DOUBLE)\n    - CAST(json_extract_scalar(t, '$.bid1Price') AS DOUBLE) AS spread_abs,\n  (\n    CAST(json_extract_scalar(t, '$.ask1Price') AS DOUBLE)\n    - CAST(json_extract_scalar(t, '$.bid1Price') AS DOUBLE)\n  ) / NULLIF(CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE), 0) * 10000 AS spread_bps,\n  CAST(json_extract_scalar(t, '$.bid1Size') AS DOUBLE) AS bid_size,\n  CAST(json_extract_scalar(t, '$.ask1Size') AS DOUBLE) AS ask_size,\n  CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE) AS mark_price,\n  CAST(json_extract_scalar(t, '$.indexPrice') AS DOUBLE) AS index_price,\n  CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE)\n    - CAST(json_extract_scalar(t, '$.indexPrice') AS DOUBLE) AS mark_index_basis\nFROM tickers\nWHERE CAST(json_extract_scalar(t, '$.bid1Price') AS DOUBLE) > 0\n  AND CAST(json_extract_scalar(t, '$.ask1Price') AS DOUBLE) > 0\nORDER BY spread_bps DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

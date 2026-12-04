@@ -1,0 +1,41 @@
+{
+ "id": 12556855,
+ "query_id": 8547095,
+ "name": "Vault 7d PnL",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "hour": "x",
+   "pnl_usd": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0,0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "pnl_usd": {
+    "name": "PnL",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:45:07Z",
+ "updated_at": "2026-08-29T02:45:07Z"
+}

@@ -1,0 +1,15 @@
+{
+ "query_id": 8547092,
+ "name": "Funding",
+ "description": "Current funding rate for every PopDEX futures market",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/market/funding-rate?category=Futures&limit=100')\n  ) AS j\n),\nrows AS (\n  SELECT r\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(r)\n)\nSELECT\n  json_extract_scalar(r, '$.symbol') AS symbol,\n  CAST(json_extract_scalar(r, '$.fundingRate') AS DOUBLE) * 10000 AS funding_bps,\n  CAST(json_extract_scalar(r, '$.fundingRateInterval') AS DOUBLE) AS interval_hours,\n  from_unixtime(CAST(json_extract_scalar(r, '$.nextUpdate') AS BIGINT) / 1000) AS next_funding,\n  CAST(json_extract_scalar(r, '$.minFundingRate') AS DOUBLE) * 10000 AS min_rate_bps,\n  CAST(json_extract_scalar(r, '$.maxFundingRate') AS DOUBLE) * 10000 AS max_rate_bps\nFROM rows\nORDER BY funding_bps DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

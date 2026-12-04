@@ -1,0 +1,41 @@
+{
+ "id": 12556818,
+ "query_id": 8547078,
+ "name": "Open interest by market",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "oi_usd": "y",
+   "symbol": "x"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "oi_usd": {
+    "name": "Open interest",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": false,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:39:48Z",
+ "updated_at": "2026-08-29T02:39:48Z"
+}

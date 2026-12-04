@@ -1,0 +1,15 @@
+{
+ "query_id": 8547108,
+ "name": "Vault health",
+ "description": " ",
+ "query_sql": "-- Vault safety in one read. Instead of reporting IMR and MMR as bare ratios, this splits\n-- vault equity into the three layers that decide whether it survives a drawdown:\n--   maintenance margin  = the liquidation floor (mmr x equity)\n--   initial margin above it = capital already committed to open positions\n--   available margin    = free capital\n-- buffer_pct is how far equity can fall before it reaches the floor, at current positions.\nWITH o AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/overview')) AS j\n),\nm AS (\n  SELECT\n    CAST(json_extract_scalar(j,'$.data.accountEquity')   AS DOUBLE) AS equity,\n    CAST(json_extract_scalar(j,'$.data.initialMargin')   AS DOUBLE) AS initial_margin,\n    CAST(json_extract_scalar(j,'$.data.availableMargin') AS DOUBLE) AS available_margin,\n    CAST(json_extract_scalar(j,'$.data.mmr') AS DOUBLE) AS mmr,\n    CAST(json_extract_scalar(j,'$.data.imr') AS DOUBLE) AS imr\n  FROM o\n)\nSELECT\n  'Vault equity' AS layer,\n  mmr * equity AS maintenance_margin,\n  GREATEST(initial_margin - mmr * equity, 0) AS committed_above_floor,\n  available_margin,\n  equity,\n  (1 - mmr) * 100 AS buffer_pct,\n  imr * 100 AS imr_pct,\n  mmr * 100 AS mmr_pct,\n  equity / NULLIF(mmr * equity, 0) AS equity_to_floor_x\nFROM m\n",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 2,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

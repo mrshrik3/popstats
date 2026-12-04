@@ -1,0 +1,19 @@
+{
+ "id": 12556838,
+ "query_id": 8547087,
+ "name": "Vault APR",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "apr_pct",
+  "counterLabel": "annualised",
+  "rowNumber": 1,
+  "stringDecimal": 2,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:42:24Z",
+ "updated_at": "2026-08-29T02:42:24Z"
+}

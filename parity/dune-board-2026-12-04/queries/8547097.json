@@ -1,0 +1,15 @@
+{
+ "query_id": 8547097,
+ "name": "Protocol balances",
+ "description": "",
+ "query_sql": "-- Protocol AUM.\n--   1. pinned to the protocol vault wallet, so a second vault cannot silently\n--      swap which row a rowNumber=1 counter reads;\n--   2. removed est_taker_fees_24h_vip0 (volume x 3.2bps). That is the published VIP0\n--      fee SCHEDULE, not collected revenue, and must never be charted as income;\n--   3. no double count. All 4 insurance-fund wallets are SUBVAULTS of the liquidity vault\n--      (/vaults .subvaults), and vault totalEquity already consolidates every subvault\n--      (main 12.03M + subvaults 49.73M = 61.76M = /overview accountEquity, 2026-10-09).\n--      The old \"totalEquity + insurance\" counted ~$1.29M twice. Insurance is now added\n--      only for wallets held OUTSIDE the vault - zero today.\nWITH vraw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vaults')) AS j\n),\nvaults AS (\n  SELECT t FROM vraw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n  WHERE lower(json_extract_scalar(t, '$.vaultWalletId')) = '0xffffffffffffffffffffffffffffffffffffffff'\n),\nsubs AS (\n  SELECT DISTINCT lower(w) AS w\n  FROM vaults CROSS JOIN UNNEST(CAST(json_extract(t, '$.subvaults') AS ARRAY(VARCHAR))) AS u(w)\n),\niraw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/insurance-fund')) AS j\n),\nins_rows AS (\n  SELECT lower(json_extract_scalar(t, '$.walletId')) AS w,\n         CAST(json_extract_scalar(t, '$.accountEquity') AS DOUBLE) AS equity\n  FROM iraw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n),\nins AS (\n  SELECT SUM(i.equity) AS insurance_usd,\n         SUM(CASE WHEN s.w IS NULL THEN i.equity ELSE 0 END) AS insurance_outside_vault_usd,\n         COUNT(s.w) AS insurance_wallets_in_vault\n  FROM ins_rows i LEFT JOIN subs s ON i.w = s.w\n),\ntraw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100')) AS j\n),\ntick AS (\n  SELECT\n    SUM(CAST(json_extract_scalar(t, '$.turnover24h') AS DOUBLE)) AS volume_24h,\n    SUM(CAST(json_extract_scalar(t, '$.openInterest') AS DOUBLE)\n        * CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE)) AS oi_usd\n  FROM traw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n)\nSELECT\n  CAST(json_extract_scalar(t, '$.totalEquity') AS DOUBLE) + ins.insurance_outside_vault_usd AS protocol_aum,\n  CAST(json_extract_scalar(t, '$.totalEquity') AS DOUBLE) AS vault_tvl,\n  ins.insurance_usd,\n  ins.insurance_outside_vault_usd,\n  ins.insurance_wallets_in_vault,\n  CAST(json_extract_scalar(t, '$.totalEquity') AS DOUBLE)\n    / NULLIF(CAST(json_extract_scalar(t, '$.vaultCap') AS DOUBLE), 0) * 100 AS cap_used_pct,\n  ins.insurance_usd / NULLIF(tick.oi_usd, 0) * 100 AS insurance_vs_oi_pct,\n  tick.oi_usd,\n  tick.volume_24h\nFROM vaults t CROSS JOIN ins CROSS JOIN tick",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 2,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

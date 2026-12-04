@@ -1,0 +1,54 @@
+{
+ "id": 12963231,
+ "query_id": 8924384,
+ "name": "Depositor accounts",
+ "description": "PopDEX accounts credited by their first bridge deposit on Arbitrum or Morph, per UTC day. Accounts that deposited, not traders. On-chain data; Dune indexes with a 1-3h lag.",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "accounts_total": "y",
+   "day": "x",
+   "new_accounts": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "0,0",
+  "numberFormatRightYAxisSeries": "0,0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "accounts_total": {
+    "name": "Accounts total",
+    "type": "line",
+    "yAxis": 1,
+    "zIndex": 2
+   },
+   "new_accounts": {
+    "name": "New accounts",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   },
+   {
+    "includeZero": true,
+    "opposite": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-10-10T06:04:18Z",
+ "updated_at": "2026-10-10T06:04:18Z"
+}

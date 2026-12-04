@@ -1,0 +1,15 @@
+{
+ "query_id": 8547082,
+ "name": "BTC tape",
+ "description": "Latest public BTCUSDT fills from PopDEX (price, size, side, time). No wallets or fees.",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/public/market/fills?category=Futures&symbol=BTCUSDT&limit=100')\n  ) AS j\n),\nfills AS (\n  SELECT f\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(f)\n)\nSELECT\n  from_unixtime(CAST(json_extract_scalar(f, '$.createdAt') AS BIGINT) / 1000) AS filled_at,\n  json_extract_scalar(f, '$.side') AS side,\n  CAST(json_extract_scalar(f, '$.price') AS DOUBLE) AS price,\n  CAST(json_extract_scalar(f, '$.size') AS DOUBLE) AS size_btc,\n  CAST(json_extract_scalar(f, '$.price') AS DOUBLE)\n    * CAST(json_extract_scalar(f, '$.size') AS DOUBLE) AS notional_usd,\n  json_extract_scalar(f, '$.execId') AS exec_id\nFROM fills\nORDER BY 1 DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

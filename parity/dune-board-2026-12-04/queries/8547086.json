@@ -1,0 +1,15 @@
+{
+ "query_id": 8547086,
+ "name": "Volume share",
+ "description": "24h volume share: top 8 markets plus Other, for a readable pie",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100')\n  ) AS j\n),\ntickers AS (\n  SELECT\n    json_extract_scalar(t, '$.symbol') AS symbol,\n    CAST(json_extract_scalar(t, '$.turnover24h') AS DOUBLE) AS volume_24h_usd\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n),\nranked AS (\n  SELECT\n    symbol,\n    volume_24h_usd,\n    ROW_NUMBER() OVER (ORDER BY volume_24h_usd DESC) AS rn\n  FROM tickers\n)\nSELECT\n  CASE WHEN rn <= 8 THEN symbol ELSE 'Other' END AS market,\n  SUM(volume_24h_usd) AS volume_24h_usd\nFROM ranked\nGROUP BY 1\nORDER BY CASE WHEN market = 'Other' THEN 1 ELSE 0 END, volume_24h_usd DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

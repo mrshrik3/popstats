@@ -1,0 +1,15 @@
+{
+ "query_id": 8547112,
+ "name": "Book depth",
+ "description": "",
+ "query_sql": "-- BTC order book depth: cumulative notional available at each distance from mid.\n-- Aster's board shows no book data at all.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/orderbook?category=Futures&symbol=BTCUSDT&limit=200')) AS j\n),\nlvl AS (\n  SELECT 'Ask' AS side, CAST(json_extract_scalar(l,'$[0]') AS DOUBLE) AS price,\n         CAST(json_extract_scalar(l,'$[1]') AS DOUBLE) AS qty\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j,'$.data.asks') AS ARRAY(JSON))) AS u(l)\n  UNION ALL\n  SELECT 'Bid', CAST(json_extract_scalar(l,'$[0]') AS DOUBLE),\n         CAST(json_extract_scalar(l,'$[1]') AS DOUBLE)\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j,'$.data.bids') AS ARRAY(JSON))) AS u(l)\n),\nmid AS (SELECT (MIN(CASE WHEN side='Ask' THEN price END) + MAX(CASE WHEN side='Bid' THEN price END))/2 AS m FROM lvl),\nb AS (\n  SELECT side, price, qty, price*qty AS notional,\n         ROUND(ABS(price - m)/m * 10000) AS bps_from_mid\n  FROM lvl CROSS JOIN mid\n)\nSELECT bps_from_mid,\n       SUM(CASE WHEN side='Bid' THEN notional END) AS bid_notional,\n       SUM(CASE WHEN side='Ask' THEN notional END) AS ask_notional\nFROM b\nWHERE bps_from_mid <= 60\nGROUP BY bps_from_mid\nORDER BY bps_from_mid\n",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

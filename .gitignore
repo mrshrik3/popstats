@@ -1,0 +1,7 @@
+data/
+dist/
+research/
+node_modules/
+.wrangler/
+.DS_Store
+PLAN.md

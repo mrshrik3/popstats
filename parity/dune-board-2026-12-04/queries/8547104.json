@@ -1,0 +1,15 @@
+{
+ "query_id": 8547104,
+ "name": "OI vs cap",
+ "description": "",
+ "query_sql": "-- OI vs cap. The original charted OI against totalNotionalValue (the PLATFORM cap):\n-- max utilisation across all 35 markets is ~0.7%, so every bar rendered as zero.\n-- Rendered as a table with both caps, which stays readable at sub-1% values.\n-- notionalValue is the per-account cap (10% of platform cap); totalNotionalValue is platform-wide.\nWITH traw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100')) AS j\n),\ntick AS (\n  SELECT\n    json_extract_scalar(t, '$.symbol') AS symbol,\n    CAST(json_extract_scalar(t, '$.openInterest') AS DOUBLE)\n      * CAST(json_extract_scalar(t, '$.markPrice') AS DOUBLE) AS oi_usd\n  FROM traw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n),\nlraw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/oi-limit?limit=100')) AS j\n),\nlim AS (\n  SELECT\n    json_extract_scalar(t, '$.symbol') AS symbol,\n    CAST(json_extract_scalar(t, '$.totalNotionalValue') AS DOUBLE) AS platform_cap,\n    CAST(json_extract_scalar(t, '$.notionalValue') AS DOUBLE) AS per_account_cap\n  FROM lraw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n)\nSELECT\n  tick.symbol AS market,\n  tick.oi_usd,\n  lim.platform_cap,\n  tick.oi_usd / NULLIF(lim.platform_cap, 0) * 100 AS pct_of_platform_cap,\n  lim.per_account_cap,\n  tick.oi_usd / NULLIF(lim.per_account_cap, 0) * 100 AS pct_of_account_cap\nFROM tick\nJOIN lim ON tick.symbol = lim.symbol\nORDER BY tick.oi_usd DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

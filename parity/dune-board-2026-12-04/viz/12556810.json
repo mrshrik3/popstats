@@ -1,0 +1,41 @@
+{
+ "id": 12556810,
+ "query_id": 8547083,
+ "name": "Markets live over time",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "live_markets": "y"
+  },
+  "globalSeriesType": "area",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "live_markets": {
+    "name": "Live markets",
+    "type": "area",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:37:47Z",
+ "updated_at": "2026-08-29T02:37:47Z"
+}

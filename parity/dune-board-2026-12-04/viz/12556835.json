@@ -1,0 +1,19 @@
+{
+ "id": 12556835,
+ "query_id": 8547087,
+ "name": "Vault TVL",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "tvl_usd",
+  "counterLabel": "",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:42:09Z",
+ "updated_at": "2026-08-29T02:42:09Z"
+}

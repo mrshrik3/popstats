@@ -1,0 +1,15 @@
+{
+ "query_id": 8547095,
+ "name": "Vault PnL",
+ "description": "Hourly PnL series for the PopDEX protocol liquidity vault from GET /api/v1/vaults",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/vaults')\n  ) AS j\n),\nvaults AS (\n  SELECT t\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n),\npnl AS (\n  SELECT p\n  FROM vaults\n  CROSS JOIN UNNEST(CAST(json_extract(t, '$.weekPnl') AS ARRAY(JSON))) AS u(p)\n)\nSELECT\n  from_unixtime(CAST(json_extract_scalar(p, '$[0]') AS BIGINT) / 1000) AS hour,\n  CAST(json_extract_scalar(p, '$[1]') AS DOUBLE) AS pnl_usd\nFROM pnl\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

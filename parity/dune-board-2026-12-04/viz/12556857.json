@@ -1,0 +1,41 @@
+{
+ "id": 12556857,
+ "query_id": 8547103,
+ "name": "Vault position size by market",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "notional": "y",
+   "symbol": "x"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "notional": {
+    "name": "Notional",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:45:21Z",
+ "updated_at": "2026-08-29T02:45:21Z"
+}

@@ -1,0 +1,48 @@
+{
+ "id": 12556823,
+ "query_id": 8547112,
+ "name": "BTC book depth",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "ask_notional": "y",
+   "bid_notional": "y",
+   "bps_from_mid": "x"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "ask_notional": {
+    "name": "Asks",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 1
+   },
+   "bid_notional": {
+    "name": "Bids",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:40:16Z",
+ "updated_at": "2026-08-29T02:40:16Z"
+}

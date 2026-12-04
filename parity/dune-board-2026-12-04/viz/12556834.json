@@ -1,0 +1,19 @@
+{
+ "id": 12556834,
+ "query_id": 8547108,
+ "name": "Margin buffer",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "buffer_pct",
+  "counterLabel": "above maintenance margin",
+  "rowNumber": 1,
+  "stringDecimal": 1,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:42:02Z",
+ "updated_at": "2026-10-10T06:17:48Z"
+}

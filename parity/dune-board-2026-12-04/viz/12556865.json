@@ -1,0 +1,41 @@
+{
+ "id": 12556865,
+ "query_id": 8547082,
+ "name": "BTC fill tape price",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "filled_at": "x",
+   "price": "y"
+  },
+  "globalSeriesType": "line",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0,0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "price": {
+    "name": "Fill price",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": false,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:47:00Z",
+ "updated_at": "2026-08-29T02:47:00Z"
+}

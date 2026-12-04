@@ -1,0 +1,15 @@
+{
+ "query_id": 8547113,
+ "name": "Market specs",
+ "description": "",
+ "query_sql": "-- Market specifications from config/symbols. Reference data the board never joined in:\n-- tick size, lot size, minimum notional and funding interval per market.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/config/symbols')) AS j\n)\nSELECT\n  json_extract_scalar(t,'$.symbol') AS market,\n  json_extract_scalar(t,'$.status') AS status,\n  json_extract_scalar(t,'$.settlementToken') AS settles_in,\n  CAST(json_extract_scalar(t,'$.tickSize') AS DOUBLE) AS tick_size,\n  CAST(json_extract_scalar(t,'$.lotSize') AS DOUBLE) AS lot_size,\n  CAST(json_extract_scalar(t,'$.minNotional') AS DOUBLE) AS min_notional,\n  CAST(json_extract_scalar(t,'$.maxNotional') AS DOUBLE) AS max_notional,\n  CAST(json_extract_scalar(t,'$.fundingInterval') AS INTEGER) AS funding_hrs\nFROM raw\nCROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(t)\nORDER BY market\n",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

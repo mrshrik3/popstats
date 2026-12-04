@@ -1,0 +1,19 @@
+{
+ "id": 12966918,
+ "query_id": 8924383,
+ "name": "Rebates 30d",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "rebates_30d",
+  "counterLabel": "full UTC days",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-11T12:18:13Z",
+ "updated_at": "2026-10-11T12:18:13Z"
+}

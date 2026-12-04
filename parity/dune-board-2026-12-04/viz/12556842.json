@@ -1,0 +1,19 @@
+{
+ "id": 12556842,
+ "query_id": 8547097,
+ "name": "Insurance vs OI",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "insurance_vs_oi_pct",
+  "counterLabel": "of open interest",
+  "rowNumber": 1,
+  "stringDecimal": 1,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:43:07Z",
+ "updated_at": "2026-10-10T06:17:52Z"
+}

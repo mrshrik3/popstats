@@ -1,0 +1,19 @@
+{
+ "id": 12556845,
+ "query_id": 8547098,
+ "name": "7d max drawdown",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "max_dd_pct",
+  "counterLabel": "NAV peak-to-trough",
+  "rowNumber": 1,
+  "stringDecimal": 3,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:43:21Z",
+ "updated_at": "2026-10-10T06:17:57Z"
+}

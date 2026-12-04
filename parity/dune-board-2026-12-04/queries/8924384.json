@@ -1,0 +1,15 @@
+{
+ "query_id": 8924384,
+ "name": "Bridge depositors",
+ "description": "PopDEX accounts credited by a bridge deposit on Arbitrum or Morph, by UTC day of first deposit. Accounts that deposited, not traders.",
+ "query_sql": "-- PopDEX accounts that have deposited, from the bridge contracts' own Deposit events on the two\n-- custody chains (Dune-native, no API). Counts the Morph Tachyon account CREDITED (the event's\n-- receiver), not the sending wallet: a wallet funding someone else's account is not a new user.\n-- This is depositing accounts, NOT traders: an account can deposit and never trade.\n-- Bridges (popdex.xyz/docs/product-docs/chain/bridge):\n--   Arbitrum 0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2, Morph 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d\n-- Deposit event topic0 0x0b6c6cb5...; data = (amount uint256, receiver address).\n-- Checked 2026-10-10: Arbitrum deposit events sum to the USDT transferred in to the cent, and\n-- in - out matches the bridge's live USDT balance. Days are UTC; Dune indexes with a ~1-3h lag.\nWITH dep AS (\n  SELECT block_time, data FROM arbitrum.logs\n  WHERE block_date >= DATE '2026-06-01'\n    AND contract_address = 0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2\n    AND topic0 = 0x0b6c6cb502d2da9ef6887b17afbeb0034852ce0a2394ac48028d6b0f7810b63c\n  UNION ALL\n  SELECT block_time, data FROM morph.logs\n  WHERE block_date >= DATE '2026-06-01'\n    AND contract_address = 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d\n    AND topic0 = 0x0b6c6cb502d2da9ef6887b17afbeb0034852ce0a2394ac48028d6b0f7810b63c\n),\nfirsts AS (\n  SELECT bytearray_substring(data, 45, 20) AS account, MIN(block_time) AS first_deposit\n  FROM dep GROUP BY 1\n),\ndaily AS (\n  SELECT date_trunc('day', first_deposit) AS day, COUNT(*) AS new_accounts\n  FROM firsts GROUP BY 1\n)\nSELECT day, new_accounts, SUM(new_accounts) OVER (ORDER BY day) AS accounts_total\nFROM daily\nORDER BY day\n",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

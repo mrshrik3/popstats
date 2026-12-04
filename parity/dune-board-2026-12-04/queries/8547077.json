@@ -1,0 +1,15 @@
+{
+ "query_id": 8547077,
+ "name": "Market summary",
+ "description": "",
+ "query_sql": "-- Single source of truth for every market-wide KPI. Previously split across two queries that\n-- each fetched /tickers independently, so two cards showing the same metric could disagree\n-- after a partial refresh.\n-- Funding comes from /market/funding-rate, not /tickers: tickers round fundingRate to 6 dp,\n-- which at today's ~0.05 bps/hr rates ran the OI-weighted average ~7.5% low.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/tickers?category=Futures&limit=100')) AS j\n),\nfraw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/market/funding-rate?category=Futures&limit=100')) AS j\n),\nfunding AS (\n  SELECT json_extract_scalar(r,'$.symbol') AS symbol,\n         CAST(json_extract_scalar(r,'$.fundingRate') AS DOUBLE) AS funding_rate\n  FROM fraw CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(r)\n),\ntickers AS (\n  SELECT\n    json_extract_scalar(t,'$.symbol') AS symbol,\n    CAST(json_extract_scalar(t,'$.turnover24h') AS DOUBLE) AS volume_24h_usd,\n    CAST(json_extract_scalar(t,'$.openInterest') AS DOUBLE)\n      * CAST(json_extract_scalar(t,'$.markPrice') AS DOUBLE) AS oi_usd,\n    CAST(json_extract_scalar(t,'$.price24hPcnt') AS DOUBLE) AS change_24h\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(t)\n),\nagg AS (\n  SELECT COUNT(*) AS markets, SUM(t.volume_24h_usd) AS volume_24h_usd, SUM(t.oi_usd) AS oi_usd,\n         SUM(f.funding_rate*t.oi_usd)/NULLIF(SUM(CASE WHEN f.funding_rate IS NOT NULL THEN t.oi_usd END),0) AS oi_weighted_funding\n  FROM tickers t LEFT JOIN funding f ON f.symbol = t.symbol\n),\ngain AS (SELECT symbol AS s, change_24h AS c FROM tickers ORDER BY change_24h DESC LIMIT 1),\nlose AS (SELECT symbol AS s, change_24h AS c FROM tickers ORDER BY change_24h ASC LIMIT 1),\nbtc  AS (SELECT volume_24h_usd AS v FROM tickers WHERE symbol='BTCUSDT')\nSELECT\n  a.markets, a.volume_24h_usd, a.oi_usd, b.v AS btc_volume_24h,\n  100.0*b.v/NULLIF(a.volume_24h_usd,0) AS btc_volume_share_pct,\n  g.s AS top_gainer_symbol, 100.0*g.c AS top_gainer_pct,\n  g.s || '  ' || format('%+.2f', 100.0*g.c) || '%' AS top_gainer_label,\n  l.s || '  ' || format('%+.2f', 100.0*l.c) || '%' AS top_loser_label,\n  100.0*a.oi_weighted_funding AS avg_funding_hourly_pct,\n  100.0*a.oi_weighted_funding*24*365 AS avg_funding_apr_pct\nFROM agg a CROSS JOIN btc b CROSS JOIN gain g CROSS JOIN lose l",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 2,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

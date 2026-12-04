@@ -1,0 +1,19 @@
+{
+ "id": 12556844,
+ "query_id": 8547097,
+ "name": "Vault cap used",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "cap_used_pct",
+  "counterLabel": "of $1B cap",
+  "rowNumber": 1,
+  "stringDecimal": 2,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:43:14Z",
+ "updated_at": "2026-10-10T06:17:55Z"
+}

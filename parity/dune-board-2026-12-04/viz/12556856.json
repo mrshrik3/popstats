@@ -1,0 +1,48 @@
+{
+ "id": 12556856,
+ "query_id": 8547107,
+ "name": "LP deposits and withdrawals",
+ "description": "Completed vault transfers only, full history since the vault opened (2 Jul 2026).",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "deposits_usdt": "y",
+   "withdrawals_usdt": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": "stack"
+  },
+  "seriesOptions": {
+   "deposits_usdt": {
+    "name": "Deposits",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "withdrawals_usdt": {
+    "name": "Withdrawals",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:45:14Z",
+ "updated_at": "2026-10-10T05:33:46Z"
+}

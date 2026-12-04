@@ -1,0 +1,15 @@
+{
+ "query_id": 8547107,
+ "name": "LP flows",
+ "description": "",
+ "query_sql": "-- Vault LP deposits and withdrawals per day, full history.\n--\n-- history/funds-transfer only returns a time window per call: the latest 7 days when no range is\n-- given (the docs say 30 - live behaviour is 7), at most 90 days per range, at most 100 rows per\n-- page. The previous version made one default call and so charted ~$1.5k of a $61.6M deposit\n-- history. This sweeps explicit 30-day [startTime, endTime] windows from the vault's creation\n-- (createdAt on /vaults, 1782970123000 = 2026-07-02) to now: 4-5 calls x weight 20.\n-- Only status = 'Completed' counts; Failed rows are real API rows but moved no money.\n-- truncated_windows must stay 0: it counts windows holding more rows than the 100 returned\n-- (busiest 30-day window so far: 65). If it ever goes positive, shorten the window.\n-- Check: SUM(deposits) - SUM(withdrawals) reconciles to totalEquity - allTimePnl on /vaults\n-- (2026-10-10: 61,626,997 vs 61,626,102 - the gap is PnL accrued between the two reads).\nWITH windows AS (\n  SELECT start_ms,\n         LEAST(start_ms + 2592000000, CAST(to_unixtime(now()) * 1000 AS BIGINT)) AS end_ms\n  FROM UNNEST(sequence(\n    BIGINT '1782970123000',\n    CAST(to_unixtime(now()) * 1000 AS BIGINT),\n    BIGINT '2592000000'\n  )) AS s(start_ms)\n),\npulled AS (\n  SELECT json_parse(http_get(\n    'https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/history/funds-transfer?limit=100'\n    || '&startTime=' || CAST(start_ms AS VARCHAR) || '&endTime=' || CAST(end_ms AS VARCHAR)\n  )) AS j\n  FROM windows\n),\nguard AS (\n  SELECT COUNT_IF(CAST(json_extract_scalar(j,'$.total') AS BIGINT)\n                  > json_array_length(json_extract(j,'$.data'))) AS truncated_windows\n  FROM pulled\n),\nf AS (\n  SELECT DISTINCT\n    json_extract_scalar(t,'$.createdAt')    AS created_at,\n    json_extract_scalar(t,'$.userWalletId') AS wallet,\n    lower(json_extract_scalar(t,'$.type'))  AS flow_type,\n    CAST(json_extract_scalar(t,'$.amount') AS DOUBLE) AS amount\n  FROM pulled CROSS JOIN UNNEST(CAST(json_extract(j,'$.data') AS ARRAY(JSON))) AS u(t)\n  WHERE json_extract_scalar(t,'$.status') = 'Completed'\n)\nSELECT\n  date_trunc('day', from_unixtime(CAST(f.created_at AS BIGINT)/1000)) AS day,\n  SUM(CASE WHEN f.flow_type LIKE '%deposit%'  THEN f.amount ELSE 0 END) AS deposits_usdt,\n  -SUM(CASE WHEN f.flow_type LIKE '%withdraw%' THEN f.amount ELSE 0 END) AS withdrawals_usdt,\n  SUM(CASE WHEN f.flow_type LIKE '%deposit%' THEN f.amount\n           WHEN f.flow_type LIKE '%withdraw%' THEN -f.amount ELSE 0 END) AS net_usdt,\n  MAX(g.truncated_windows) AS truncated_windows\nFROM f CROSS JOIN guard g\nGROUP BY 1\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 2,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

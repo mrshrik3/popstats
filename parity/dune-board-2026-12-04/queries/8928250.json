@@ -1,0 +1,15 @@
+{
+ "query_id": 8928250,
+ "name": "Bridge custody",
+ "description": " ",
+ "query_sql": "-- Exchange TVL: USDT held by PopDEX's bridge custody contracts, i.e. all collateral on the exchange\n-- (traders' own funds + the liquidity vault + insurance). Same method as DefiLlama's TVL\n-- (DefiLlama-Adapters registries/sumTokens popdex-bridge). Dune-native, no API.\n-- Bridges (popdex.xyz/docs/product-docs/chain/bridge):\n--   Arbitrum 0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2 / USDT 0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9\n--   Morph    0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d / USDT 0xe7cd86e13AC4309349F30B3435a9d337750fC82D\n-- Balance = cumulative (in - out) per chain. Checked 2026-10-10: matched each bridge's live\n-- balanceOf to the cent once Dune's 1-3h indexing lag is allowed for.\n-- tvl_usd values today's custody at PopDEX's own USDT/USD rate (/public/market/exchange-rates, the\n-- rate PopDEX uses to value the vault). 2026-10-11: $67,031,880 vs DefiLlama $67,033,693.\n-- Charts use custody_usdt (exact token amounts); tvl_usd is for the headline counter.\nWITH flows AS (\n  SELECT blockchain AS chain, block_date AS day,\n         SUM(CASE WHEN \"to\" IN (0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2, 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d) THEN amount ELSE 0 END)\n       - SUM(CASE WHEN \"from\" IN (0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2, 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d) THEN amount ELSE 0 END) AS net_usdt\n  FROM tokens.transfers\n  WHERE blockchain IN ('arbitrum', 'morph')\n    AND block_date >= DATE '2026-06-01'\n    AND contract_address IN (0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9, 0xe7cd86e13AC4309349F30B3435a9d337750fC82D)\n    AND (\"to\"   IN (0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2, 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d)\n      OR \"from\" IN (0x0B15D6cF5e843C88034f64664D7fE66E5F79C5f2, 0x71FB3a05d02B48d358E4DEB55D0D461Dcb7cF71d))\n  GROUP BY 1, 2\n),\ngrid AS (\n  SELECT d.day, c.chain\n  FROM UNNEST(sequence(DATE '2026-07-02', CURRENT_DATE, INTERVAL '1' DAY)) AS d(day)\n  CROSS JOIN (VALUES 'arbitrum', 'morph') AS c(chain)\n),\nbal AS (\n  SELECT g.day, g.chain,\n         SUM(COALESCE(f.net_usdt, 0)) OVER (PARTITION BY g.chain ORDER BY g.day) AS usdt\n  FROM grid g LEFT JOIN flows f ON f.chain = g.chain AND f.day = g.day\n),\npx AS (\n  SELECT CAST(json_extract_scalar(json_parse(http_get('https://api.popdex.xyz/api/v1/public/market/exchange-rates')),\n                                  '$.data[0].rate') AS DOUBLE) AS usdt_usd\n),\ndaily AS (\n  SELECT day,\n         SUM(CASE WHEN chain = 'arbitrum' THEN usdt END) AS arbitrum_usdt,\n         SUM(CASE WHEN chain = 'morph'    THEN usdt END) AS morph_usdt,\n         SUM(usdt) AS custody_usdt\n  FROM bal GROUP BY day\n)\nSELECT d.day, d.arbitrum_usdt, d.morph_usdt, d.custody_usdt,\n       p.usdt_usd, d.custody_usdt * p.usdt_usd AS tvl_usd\nFROM daily d CROSS JOIN px p\nORDER BY d.day DESC",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

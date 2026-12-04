@@ -1,0 +1,54 @@
+{
+ "id": 12556859,
+ "query_id": 8547080,
+ "name": "BTC volume and price",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "close": "y",
+   "day": "x",
+   "volume_usd": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "numberFormatRightYAxisSeries": "$0,0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "close": {
+    "name": "BTC price",
+    "type": "line",
+    "yAxis": 1,
+    "zIndex": 2
+   },
+   "volume_usd": {
+    "name": "Volume",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   },
+   {
+    "includeZero": false,
+    "opposite": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:45:29Z",
+ "updated_at": "2026-08-29T02:45:29Z"
+}

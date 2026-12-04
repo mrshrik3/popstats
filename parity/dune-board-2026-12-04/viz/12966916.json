@@ -1,0 +1,19 @@
+{
+ "id": 12966916,
+ "query_id": 8924383,
+ "name": "Fees 30d",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "fees_30d",
+  "counterLabel": "full UTC days",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-11T12:18:08Z",
+ "updated_at": "2026-10-11T12:18:08Z"
+}

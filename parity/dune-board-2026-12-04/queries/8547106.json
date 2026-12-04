@@ -1,0 +1,15 @@
+{
+ "query_id": 8547106,
+ "name": "Fee schedule",
+ "description": "",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/public/fee-rate?limit=100')) AS j\n),\nsyms AS (\n  SELECT t\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n  WHERE json_extract_scalar(t, '$.symbol') = 'BTCUSDT'\n),\ntiers AS (\n  SELECT f\n  FROM syms\n  CROSS JOIN UNNEST(CAST(json_extract(t, '$.feeRates') AS ARRAY(JSON))) AS u(f)\n)\nSELECT\n  CAST(json_extract_scalar(f, '$.vipLevel') AS INTEGER) AS vip,\n  CAST(json_extract_scalar(f, '$.makerFeeRate') AS DOUBLE) * 10000 AS maker_bps,\n  CAST(json_extract_scalar(f, '$.takerFeeRate') AS DOUBLE) * 10000 AS taker_bps\nFROM tiers\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

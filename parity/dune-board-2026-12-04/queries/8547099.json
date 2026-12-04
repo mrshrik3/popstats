@@ -1,0 +1,15 @@
+{
+ "query_id": 8547099,
+ "name": "LP concentration",
+ "description": "",
+ "query_sql": "-- LP concentration. limit raised to 500 so the denominator is not truncated\n-- (a truncated SUM would overstate top-LP share).\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vault/0xffffffffffffffffffffffffffffffffffffffff/depositors?limit=500')) AS j\n),\nd AS (\n  SELECT CAST(json_extract_scalar(t, '$.equity') AS DOUBLE) AS equity\n  FROM raw CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n),\nranked AS (\n  SELECT equity, ROW_NUMBER() OVER (ORDER BY equity DESC) AS rn, SUM(equity) OVER () AS total\n  FROM d\n)\nSELECT\n  COUNT(*) AS lp_count,\n  MAX(total) AS total_equity_usd,\n  MAX(CASE WHEN rn = 1 THEN equity END) / NULLIF(MAX(total), 0) * 100 AS top1_share_pct,\n  SUM(CASE WHEN rn <= 5 THEN equity END) / NULLIF(MAX(total), 0) * 100 AS top5_share_pct,\n  SUM(CASE WHEN rn > 1 THEN equity END) AS non_top1_equity_usd\nFROM ranked",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

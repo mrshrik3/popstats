@@ -1,0 +1,19 @@
+{
+ "id": 12556815,
+ "query_id": 8547077,
+ "name": "BTC share",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "btc_volume_share_pct",
+  "counterLabel": "of 24h volume",
+  "rowNumber": 1,
+  "stringDecimal": 1,
+  "stringPrefix": "",
+  "stringSuffix": "%"
+ },
+ "created_at": "2026-08-29T02:38:23Z",
+ "updated_at": "2026-08-29T02:38:23Z"
+}

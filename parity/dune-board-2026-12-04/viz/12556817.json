@@ -1,0 +1,41 @@
+{
+ "id": 12556817,
+ "query_id": 8547078,
+ "name": "Volume by market",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "symbol": "x",
+   "volume_24h_usd": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "volume_24h_usd": {
+    "name": "24h volume",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": false,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:39:40Z",
+ "updated_at": "2026-08-29T02:39:40Z"
+}

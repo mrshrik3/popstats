@@ -1,0 +1,41 @@
+{
+ "id": 12556819,
+ "query_id": 8547094,
+ "name": "24h movers (%)",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "change_24h_pct": "y",
+   "symbol": "x"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0.0",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "change_24h_pct": {
+    "name": "24h change (%)",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": false,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:39:55Z",
+ "updated_at": "2026-08-29T02:39:55Z"
+}

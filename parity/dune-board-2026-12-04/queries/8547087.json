@@ -1,0 +1,15 @@
+{
+ "query_id": 8547087,
+ "name": "Liquidity vault",
+ "description": "",
+ "query_sql": "-- Liquidity vault KPIs, pinned to the protocol vault wallet so that adding a second\n-- vault cannot silently change which row the rowNumber=1 counters read.\n-- TVL uses totalEquity (= totalShares x NAV, and matches /overview.accountEquity).\n-- Note: vaults[].accountEquity is a DIFFERENT, smaller figure - do not use it as TVL.\nWITH raw AS (\n  SELECT json_parse(http_get('https://api.popdex.xyz/api/v1/vaults')) AS j\n),\nvaults AS (\n  SELECT t FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(t)\n  WHERE lower(json_extract_scalar(t, '$.vaultWalletId')) = '0xffffffffffffffffffffffffffffffffffffffff'\n)\nSELECT\n  json_extract_scalar(t, '$.name') AS vault_name,\n  json_extract_scalar(t, '$.vaultType') AS vault_type,\n  json_extract_scalar(t, '$.status') AS status,\n  json_extract_scalar(t, '$.baseToken') AS base_token,\n  CAST(json_extract_scalar(t, '$.totalEquity') AS DOUBLE) AS tvl_usd,\n  CAST(json_extract_scalar(t, '$.totalShares') AS DOUBLE) AS total_shares,\n  CAST(json_extract_scalar(t, '$.nav') AS DOUBLE) AS nav,\n  CAST(json_extract_scalar(t, '$.apr') AS DOUBLE) * 100 AS apr_pct,\n  CAST(json_extract_scalar(t, '$.allTimePnl') AS DOUBLE) AS all_time_pnl_usd,\n  CAST(json_extract_scalar(t, '$.vaultCap') AS DOUBLE) AS vault_cap_usd,\n  CAST(json_extract_scalar(t, '$.totalEquity') AS DOUBLE)\n    / NULLIF(CAST(json_extract_scalar(t, '$.vaultCap') AS DOUBLE), 0) * 100 AS cap_used_pct\nFROM vaults\n",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

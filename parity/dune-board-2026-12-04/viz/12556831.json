@@ -1,0 +1,60 @@
+{
+ "id": 12556831,
+ "query_id": 8547092,
+ "name": "Funding table",
+ "description": "",
+ "type": "table",
+ "options": {
+  "columns": [
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "symbol",
+    "title": "Market",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "funding_bps",
+    "numberFormat": "0.000",
+    "title": "Funding (bps/hr)",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "interval_hours",
+    "numberFormat": "0",
+    "title": "Interval (h)",
+    "type": "normal"
+   },
+   {
+    "alignContent": "left",
+    "isHidden": false,
+    "name": "next_funding",
+    "title": "Next funding",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "min_rate_bps",
+    "numberFormat": "0",
+    "title": "Min (bps)",
+    "type": "normal"
+   },
+   {
+    "alignContent": "right",
+    "isHidden": false,
+    "name": "max_rate_bps",
+    "numberFormat": "0",
+    "title": "Max (bps)",
+    "type": "normal"
+   }
+  ],
+  "itemsPerPage": 12
+ },
+ "created_at": "2026-08-29T02:41:48Z",
+ "updated_at": "2026-08-29T02:41:48Z"
+}

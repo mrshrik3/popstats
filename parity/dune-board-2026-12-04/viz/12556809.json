@@ -1,0 +1,48 @@
+{
+ "id": 12556809,
+ "query_id": 8547083,
+ "name": "Daily volume vs 7d average",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "avg_7d_volume": "y",
+   "day": "x",
+   "total_volume": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "avg_7d_volume": {
+    "name": "7-day average",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 2
+   },
+   "total_volume": {
+    "name": "Daily volume",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:37:40Z",
+ "updated_at": "2026-08-29T02:37:40Z"
+}

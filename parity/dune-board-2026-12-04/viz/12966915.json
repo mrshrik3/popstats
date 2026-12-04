@@ -1,0 +1,19 @@
+{
+ "id": 12966915,
+ "query_id": 8924383,
+ "name": "Fees 7d",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "fees_7d",
+  "counterLabel": "full UTC days",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-11T12:18:06Z",
+ "updated_at": "2026-10-11T12:18:06Z"
+}

@@ -1,0 +1,19 @@
+{
+ "id": 12556841,
+ "query_id": 8547097,
+ "name": "Insurance",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "insurance_usd",
+  "counterLabel": "inside LP vault",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:43:00Z",
+ "updated_at": "2026-10-10T06:17:50Z"
+}

@@ -1,0 +1,19 @@
+{
+ "id": 12556850,
+ "query_id": 8547096,
+ "name": "Vault depositors",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "depositors",
+  "counterLabel": "addresses",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:44:38Z",
+ "updated_at": "2026-10-10T06:18:00Z"
+}

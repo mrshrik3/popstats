@@ -1,0 +1,41 @@
+{
+ "id": 12556852,
+ "query_id": 8547101,
+ "name": "Vault AUM",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "vault_aum": "y"
+  },
+  "globalSeriesType": "area",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "vault_aum": {
+    "name": "Vault AUM",
+    "type": "area",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": false,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:44:53Z",
+ "updated_at": "2026-08-29T02:44:53Z"
+}

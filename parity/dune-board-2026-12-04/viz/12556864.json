@@ -1,0 +1,41 @@
+{
+ "id": 12556864,
+ "query_id": 8547093,
+ "name": "BTC hourly volume",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "hour": "x",
+   "volume_usd": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "volume_usd": {
+    "name": "Hourly volume",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:46:53Z",
+ "updated_at": "2026-08-29T02:46:53Z"
+}

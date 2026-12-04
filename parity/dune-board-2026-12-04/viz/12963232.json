@@ -1,0 +1,19 @@
+{
+ "id": 12963232,
+ "query_id": 8924383,
+ "name": "Fees collected",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "fees_alltime",
+  "counterLabel": "since 3 Jul",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-10T06:04:20Z",
+ "updated_at": "2026-10-10T06:18:02Z"
+}

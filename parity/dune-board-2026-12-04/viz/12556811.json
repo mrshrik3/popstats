@@ -1,0 +1,42 @@
+{
+ "id": 12556811,
+ "query_id": 8547086,
+ "name": "Volume share",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "market": "x",
+   "volume_24h_usd": "y"
+  },
+  "globalSeriesType": "pie",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "seriesOptions": {
+   "volume_24h_usd": {
+    "name": "24h volume",
+    "type": "pie",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "showDataLabels": true,
+  "sortX": true,
+  "xAxis": {
+   "title": {
+    "text": "market"
+   }
+  },
+  "yAxis": [
+   {
+    "title": {
+     "text": "24h volume"
+    }
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:37:54Z",
+ "updated_at": "2026-08-29T02:37:54Z"
+}

@@ -1,0 +1,19 @@
+{
+ "id": 12967153,
+ "query_id": 8928250,
+ "name": "Exchange TVL",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "tvl_usd",
+  "counterLabel": "all collateral",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-11T13:10:35Z",
+ "updated_at": "2026-10-11T13:10:35Z"
+}

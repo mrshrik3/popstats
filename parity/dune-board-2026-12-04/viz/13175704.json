@@ -1,0 +1,66 @@
+{
+ "id": 13175704,
+ "query_id": 8924382,
+ "name": "Where rebates go",
+ "description": "Source: PopDEX perps-metrics. Rebates paid, split by who received them. Days run 16:00 to 16:00 UTC; the newest day is still in progress.",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "builder_fees": "y",
+   "day": "x",
+   "maker_rebates": "y",
+   "referral_rebates": "y",
+   "trader_rewards": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": "stack"
+  },
+  "seriesOptions": {
+   "builder_fees": {
+    "color": "#8f7ee7",
+    "name": "Builder fees",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "maker_rebates": {
+    "color": "#f3603e",
+    "name": "Maker rebates",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "referral_rebates": {
+    "color": "#f7b538",
+    "name": "Referral rebates",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "trader_rewards": {
+    "color": "#3fb6a8",
+    "name": "Trader rewards",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-11-13T16:27:48Z",
+ "updated_at": "2026-11-13T16:27:48Z"
+}

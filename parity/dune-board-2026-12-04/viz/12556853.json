@@ -1,0 +1,41 @@
+{
+ "id": 12556853,
+ "query_id": 8547110,
+ "name": "Vault NAV per share (% above 1.00)",
+ "description": "",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "nav_above_par_pct": "y"
+  },
+  "globalSeriesType": "line",
+  "legend": {
+   "enabled": false
+  },
+  "numberFormat": "0.00",
+  "series": {
+   "stacking": null
+  },
+  "seriesOptions": {
+   "nav_above_par_pct": {
+    "name": "NAV above 1.00 (%)",
+    "type": "line",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": false,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-08-29T02:45:00Z",
+ "updated_at": "2026-11-21T04:11:28Z"
+}

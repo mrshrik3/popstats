@@ -1,0 +1,50 @@
+{
+ "id": 12963236,
+ "query_id": 8924382,
+ "name": "Daily fees and rebates",
+ "description": "Source: PopDEX perps-metrics, the same feed DefiLlama uses. Days run 16:00 to 16:00 UTC; the newest day is still in progress.",
+ "type": "chart",
+ "options": {
+  "columnMapping": {
+   "day": "x",
+   "fees": "y",
+   "rebates_paid": "y"
+  },
+  "globalSeriesType": "column",
+  "legend": {
+   "enabled": true
+  },
+  "numberFormat": "$0.0a",
+  "series": {
+   "stacking": "stack"
+  },
+  "seriesOptions": {
+   "fees": {
+    "color": "#56579b",
+    "name": "Fees collected",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   },
+   "rebates_paid": {
+    "color": "#f3603e",
+    "name": "Rebates paid",
+    "type": "column",
+    "yAxis": 0,
+    "zIndex": 0
+   }
+  },
+  "sortX": true,
+  "xAxis": {
+   "type": "-"
+  },
+  "yAxis": [
+   {
+    "includeZero": true,
+    "type": "linear"
+   }
+  ]
+ },
+ "created_at": "2026-10-10T06:04:27Z",
+ "updated_at": "2026-10-11T12:19:00Z"
+}

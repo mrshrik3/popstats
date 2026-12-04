@@ -1,0 +1,15 @@
+{
+ "query_id": 8547085,
+ "name": "SOL",
+ "description": "SOLUSDT daily quote volume from PopDEX public candles",
+ "query_sql": "WITH raw AS (\n  SELECT json_parse(\n    http_get('https://api.popdex.xyz/api/v1/public/market/candles?category=Futures&symbol=SOLUSDT&interval=1D&type=Market&limit=1000')\n  ) AS j\n),\nrows AS (\n  SELECT c\n  FROM raw\n  CROSS JOIN UNNEST(CAST(json_extract(j, '$.data') AS ARRAY(JSON))) AS u(c)\n)\nSELECT\n  from_unixtime(CAST(json_extract_scalar(c, '$[0]') AS BIGINT) / 1000) AS day,\n  CAST(json_extract_scalar(c, '$[4]') AS DOUBLE) AS close,\n  CAST(json_extract_scalar(c, '$[6]') AS DOUBLE) AS volume_usd\nFROM rows\nORDER BY 1",
+ "owner": "ilhanedu",
+ "is_private": false,
+ "is_archived": false,
+ "is_unsaved": false,
+ "is_temp": false,
+ "version": 1,
+ "query_engine": "v2 Dune SQL",
+ "tags": [],
+ "parameters": []
+}

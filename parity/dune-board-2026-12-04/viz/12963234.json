@@ -1,0 +1,19 @@
+{
+ "id": 12963234,
+ "query_id": 8924383,
+ "name": "Rebates paid",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": false,
+  "coloredPositiveValues": false,
+  "counterColName": "rebates_alltime",
+  "counterLabel": "since 3 Jul",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-10-10T06:04:22Z",
+ "updated_at": "2026-10-10T06:18:05Z"
+}

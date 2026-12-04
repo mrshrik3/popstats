@@ -1,0 +1,19 @@
+{
+ "id": 12556839,
+ "query_id": 8547087,
+ "name": "Vault PnL",
+ "description": "",
+ "type": "counter",
+ "options": {
+  "coloredNegativeValues": true,
+  "coloredPositiveValues": true,
+  "counterColName": "all_time_pnl_usd",
+  "counterLabel": "all-time",
+  "rowNumber": 1,
+  "stringDecimal": 0,
+  "stringPrefix": "$",
+  "stringSuffix": ""
+ },
+ "created_at": "2026-08-29T02:42:31Z",
+ "updated_at": "2026-08-29T02:42:31Z"
+}
