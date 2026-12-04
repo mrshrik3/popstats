@@ -13,9 +13,10 @@ researcher tools. Data comes from PopDEX's public API (`api.popdex.xyz`) and pub
 
 Raw data for your own analysis: `/data/data.json` on the live site.
 
-## Secrets
-- GitHub repo secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit), `CLOUDFLARE_ACCOUNT_ID`.
-- Cloudflare Pages secrets: `GH_TOKEN` (fine-grained, this repo only, Actions: read and write), `GH_REPO` (`owner/name`).
+## Secrets (GitHub repo secrets; the workflow passes what the site needs to Cloudflare)
+- `CLOUDFLARE_API_TOKEN`: Cloudflare token with Account > Cloudflare Pages > Edit.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account id.
+- `GH_DISPATCH_TOKEN`: fine-grained GitHub token, this repo only, Actions: read and write. Used by the Refresh button.
 
 ## Rollback
 Cloudflare dashboard > Workers & Pages > popstats > Deployments > pick an older one > Rollback.
